@@ -139,15 +139,16 @@ class GradCAM:
                     align_corners=False,
                 )
                 cam_np = cam[0, 0].cpu().numpy().astype(np.float32)
-                if cam_np.max() > 0:
-                    cam_np = (cam_np - cam_np.min()) / (cam_np.max() - cam_np.min() + 1e-12)
-                # An all-zero CAM is a valid outcome (no positive contribution for
-                # this class); it is returned as-is rather than treated as an error.
+                if np.max(cam_np) > 0:
+                    cam_np = (cam_np - np.min(cam_np)) / (
+                        np.max(cam_np) - np.min(cam_np) + 1e-12
+                    )
+
                 maps.append(cam_np)
 
             heatmap = np.mean(maps, axis=0).astype(np.float32)
-            if heatmap.max() > 0:
-                heatmap = (heatmap - heatmap.min()) / (heatmap.max() - heatmap.min() + 1e-12)
+            if np.max(heatmap) > 0:
+                heatmap = (heatmap - np.min(heatmap)) / (np.max(heatmap) - np.min(heatmap) + 1e-12)
             return GradCAMResult(
                 heatmap=heatmap,
                 class_index=class_index,

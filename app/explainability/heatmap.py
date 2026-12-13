@@ -85,16 +85,16 @@ def region_of_max_intensity(heatmap: np.ndarray) -> dict:
     """
     if heatmap.size == 0:
         raise ValueError("Empty heatmap")
-    peak = float(heatmap.max())
+    peak = float(np.max(heatmap))
     if peak > 0:
         ys, xs = np.nonzero(heatmap >= 0.5 * peak)
     else:  # flat/zero heatmap: degenerate single-cell region
         ys, xs = np.unravel_index([int(np.argmax(heatmap))], heatmap.shape)
-    y_min, y_max = int(ys.min()), int(ys.max())
-    x_min, x_max = int(xs.min()), int(xs.max())
+    y_min, y_max = int(np.min(ys)), int(np.max(ys))
+    x_min, x_max = int(np.min(xs)), int(np.max(xs))
     return {
         "bbox_xyxy": [x_min, y_min, x_max, y_max],
-        "centroid_xy": [int(xs.mean()), int(ys.mean())],
+        "centroid_xy": [int(np.mean(xs)), int(np.mean(ys))],
         "peak_value": round(peak, 4),
         "note": "Geometric summary of the Grad-CAM map only; not a pathology localisation.",
     }
