@@ -1,0 +1,40 @@
+# NIH ChestX-ray14 label definitions
+#
+# The 14 findings follow the official NIH ChestX-ray14 label space
+# (Wang et al., "ChestX-ray8: Hospital-scale Chest X-ray Database", CVPR 2017).
+# Labels are independent (multi-label): one image can carry several findings.
+version: "1.0"
+task: multi_label
+labels:
+  - name: Atelectasis
+    description: Collapse or incomplete expansion of lung tissue.
+  - name: Cardiomegaly
+    description: Enlarged cardiac silhouette.
+  - name: Effusion
+    description: Pleural fluid accumulation.
+  - name: Infiltration
+    description: Diffuse opacification of lung parenchyma.
+  - name: Mass
+    description: Focal opacity > 3 cm.
+  - name: Nodule
+    description: Focal opacity <= 3 cm.
+  - name: Pneumonia
+    description: Parenchymal infection-related opacification.
+  - name: Pneumothorax
+    description: Air in the pleural space.
+  - name: Consolidation
+    description: Air-space opacification with air bronchograms.
+  - name: Edema
+    description: Interstitial/alveolar fluid, often cardiogenic.
+  - name: Emphysema
+    description: Hyperinflation with parenchymal destruction.
+  - name: Fibrosis
+    description: Fibrotic interstitial changes.
+  - name: Pleural_Thickening
+    description: Pleural thickening or calcified pleura.
+  - name: Hernia
+    description: e.g. hiatal hernia visualised on chest radiograph.
+notes:
+  - "NIH labels were extracted from NLP mining of radiology reports and are noisy; treat them as weak supervision."
+  - "Class prevalence is highly imbalanced (Hernia < 0.5%). Report per-label metrics."
+  - "Research-only: these label definitions do not constitute diagnostic criteria."

@@ -1,0 +1,39 @@
+# ResNet-50 on NIH ChestX-ray14 (multi-label, 14 findings).
+# Requires the dataset locally - NEVER downloaded automatically.
+# See docs/DATASETS.md for download + layout instructions.
+experiment_name: exp_resnet50_chestxray14
+dataset: chestxray14
+task_type: multi_label
+seed: 42
+output_dir: artifacts/checkpoints
+labels: [Atelectasis, Cardiomegaly, Effusion, Infiltration, Mass, Nodule, Pneumonia,
+         Pneumothorax, Consolidation, Edema, Emphysema, Fibrosis, Pleural_Thickening, Hernia]
+model:
+  architecture: resnet50
+  dropout: 0.2
+  input_size: [224, 224]
+data:
+  root: data/chestxray14
+  labels_csv: data/chestxray14/Data_Entry_2017.csv
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+  # Augmentation is deliberately conservative (see docs/TRAINING.md).
+  augmentation:
+    horizontal_flip_p: 0.5
+    rotate_limit: 7
+    scale_limit: 0.05
+    shift_limit: 0.05
+    vertical_flip_p: 0.0
+    clahe_p: 0.0
+training:
+  epochs: 30
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 1e-5
+  scheduler: cosine
+  grad_clip_norm: 2.0
+  early_stopping_patience: 5
+  mixed_precision: true
+  use_class_weights: true
+  num_workers: 4

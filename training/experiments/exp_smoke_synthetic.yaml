@@ -1,0 +1,30 @@
+# Smoke experiment: synthetic data, no downloads required.
+# Verifies the ENTIRE training -> checkpoint -> registry -> inference -> Grad-CAM chain.
+experiment_name: smoke_synthetic_efficientnet_b0
+dataset: synthetic
+task_type: multi_label
+seed: 42
+output_dir: artifacts/checkpoints
+labels: [Atelectasis, Cardiomegaly, Effusion, Infiltration, Mass, Nodule, Pneumonia,
+         Pneumothorax, Consolidation, Edema, Emphysema, Fibrosis, Pleural_Thickening, Hernia]
+model:
+  architecture: efficientnet_b0
+  dropout: 0.1
+  input_size: [224, 224]
+  version: 0.1.0-smoke
+data:
+  n_samples: 64
+  augmentation:
+    horizontal_flip_p: 0.5
+    rotate_limit: 5
+training:
+  epochs: 2
+  batch_size: 8
+  learning_rate: 0.001
+  weight_decay: 1e-5
+  scheduler: cosine
+  grad_clip_norm: 2.0
+  early_stopping_patience: 5
+  mixed_precision: true
+  use_class_weights: true
+  num_workers: 0

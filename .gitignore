@@ -1,0 +1,57 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Datasets (never commit medical data) ---
+data/
+*.csv
+!reports/**/*.csv
+*.dcm
+
+# --- Model weights & artifacts (large binaries stay out of Git) ---
+artifacts/checkpoints/*
+!artifacts/checkpoints/.gitkeep
+artifacts/visualizations/*
+!artifacts/visualizations/.gitkeep
+artifacts/uploads/*
+!artifacts/uploads/.gitkeep
+artifacts/*.db
+*.pt
+*.pth
+*.onnx
+!tests/**/*.pt
+
+# --- Reports keep structure, ignore generated images ---
+reports/evaluations/*
+!reports/evaluations/.gitkeep
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+frontend/node_modules/
+frontend/.vite/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

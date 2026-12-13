@@ -1,0 +1,54 @@
+name: medvision-ai
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: medvision-backend:latest
+    container_name: medvision-backend
+    environment:
+      MEDVISION_ENVIRONMENT: production
+      MEDVISION_LOG_LEVEL: INFO
+      MEDVISION_DATABASE_URL: sqlite:////app/artifacts/medvision.db
+      MEDVISION_UPLOAD_MAX_SIZE_MB: "15"
+      MEDVISION_CORS_ORIGINS: '["http://localhost:8080"]'
+      # GPU (optional): uncomment NVIDIA_* lines and the deploy block below
+      # NVIDIA_VISIBLE_DEVICES: all
+      # NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    volumes:
+      - medvision-artifacts:/app/artifacts
+      - ./configs:/app/configs:ro
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+    # GPU (optional, requires nvidia-container-toolkit):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: medvision-frontend:latest
+    container_name: medvision-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  medvision-artifacts:

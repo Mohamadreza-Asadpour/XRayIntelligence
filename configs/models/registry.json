@@ -1,0 +1,136 @@
+{
+  "models": [
+    {
+      "model_id": "resnet50-chestxray14",
+      "architecture": "resnet50",
+      "labels": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Effusion",
+        "Infiltration",
+        "Mass",
+        "Nodule",
+        "Pneumonia",
+        "Pneumothorax",
+        "Consolidation",
+        "Edema",
+        "Emphysema",
+        "Fibrosis",
+        "Pleural_Thickening",
+        "Hernia"
+      ],
+      "task_type": "multi_label",
+      "display_name": "ResNet-50 \u00b7 ChestX-ray14",
+      "description": "ResNet-50 transfer-learned on NIH ChestX-ray14 (14 findings, multi-label sigmoid outputs). Train with training/experiments/exp_resnet50_chestxray14.yaml.",
+      "checkpoint_path": "resnet50_chestxray14/best.pt",
+      "model_version": "0.0.0",
+      "input_size": [
+        224,
+        224
+      ],
+      "status_hint": "registered",
+      "dataset": "NIH ChestX-ray14",
+      "training_summary": {},
+      "notes": "Weights not bundled. Obtain NIH ChestX-ray14 (see docs/DATASETS.md), train locally, then register the checkpoint."
+    },
+    {
+      "model_id": "densenet121-chestxray14",
+      "architecture": "densenet121",
+      "labels": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Effusion",
+        "Infiltration",
+        "Mass",
+        "Nodule",
+        "Pneumonia",
+        "Pneumothorax",
+        "Consolidation",
+        "Edema",
+        "Emphysema",
+        "Fibrosis",
+        "Pleural_Thickening",
+        "Hernia"
+      ],
+      "task_type": "multi_label",
+      "display_name": "DenseNet-121 \u00b7 ChestX-ray14",
+      "description": "DenseNet-121 transfer-learned on NIH ChestX-ray14. Dense feature reuse; a common baseline in radiology literature.",
+      "checkpoint_path": "densenet121_chestxray14/best.pt",
+      "model_version": "0.0.0",
+      "input_size": [
+        224,
+        224
+      ],
+      "status_hint": "registered",
+      "dataset": "NIH ChestX-ray14",
+      "training_summary": {},
+      "notes": "Weights not bundled. Train with training/experiments/exp_densenet121_chestxray14.yaml."
+    },
+    {
+      "model_id": "efficientnet_b0-chestxray14",
+      "architecture": "efficientnet_b0",
+      "labels": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Effusion",
+        "Infiltration",
+        "Mass",
+        "Nodule",
+        "Pneumonia",
+        "Pneumothorax",
+        "Consolidation",
+        "Edema",
+        "Emphysema",
+        "Fibrosis",
+        "Pleural_Thickening",
+        "Hernia"
+      ],
+      "task_type": "multi_label",
+      "display_name": "EfficientNet-B0 \u00b7 ChestX-ray14",
+      "description": "EfficientNet-B0 transfer-learned on NIH ChestX-ray14. Most efficient supported architecture for CPU-only research.",
+      "checkpoint_path": "efficientnet_b0_chestxray14/best.pt",
+      "model_version": "0.0.0",
+      "input_size": [
+        224,
+        224
+      ],
+      "status_hint": "registered",
+      "dataset": "NIH ChestX-ray14",
+      "training_summary": {},
+      "notes": "Weights not bundled. Train with training/experiments/exp_efficientnet_b0_chestxray14.yaml."
+    },
+    {
+      "model_id": "smoke-efficientnet_b0",
+      "architecture": "efficientnet_b0",
+      "labels": [
+        "Atelectasis",
+        "Cardiomegaly",
+        "Effusion",
+        "Infiltration",
+        "Mass",
+        "Nodule",
+        "Pneumonia",
+        "Pneumothorax",
+        "Consolidation",
+        "Edema",
+        "Emphysema",
+        "Fibrosis",
+        "Pleural_Thickening",
+        "Hernia"
+      ],
+      "task_type": "multi_label",
+      "display_name": "efficientnet_b0 \u00b7 Smoke Test (synthetic)",
+      "description": "Synthetic smoke-test weights created by scripts/create_smoke_checkpoint.py. They verify the pipeline (inference, Grad-CAM, database). Predictions carry NO medical meaning.",
+      "checkpoint_path": "smoke/efficientnet_b0_smoke/best.pt",
+      "model_version": "0.1.0-smoke",
+      "input_size": [
+        224,
+        224
+      ],
+      "status_hint": "smoke_test",
+      "dataset": "synthetic (procedurally generated, not medical)",
+      "training_summary": {},
+      "notes": "SMOKE TEST ONLY - not trained on medical data."
+    }
+  ]
+}
