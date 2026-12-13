@@ -7,7 +7,7 @@ name = "medvision-ai"
 version = "0.1.0"
 description = "MedVision AI - Intelligent Medical Imaging Analysis & Explainable AI research platform (research-only prototype)"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "MedVision AI Contributors" }]
 keywords = ["medical-imaging", "chest-xray", "deep-learning", "grad-cam", "explainable-ai", "research"]
@@ -76,7 +76,7 @@ markers = [
 
 [tool.ruff]
 line-length = 110
-target-version = "py311"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = [
@@ -98,7 +98,7 @@ ignore = [
 "notebooks/*" = ["E402"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.10"
 ignore_missing_imports = true
 warn_unused_ignores = false
 check_untyped_defs = true

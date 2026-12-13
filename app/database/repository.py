@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import builtins
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
@@ -33,7 +33,7 @@ class AnalysisRepository:
 
     def purge_older_than(self, days: int) -> int:
         """Retention policy: delete records older than ``days``; return count."""
-        cutoff = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=days)
+        cutoff = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=days)
         result = self.session.execute(
             delete(AnalysisRecord).where(AnalysisRecord.created_at < cutoff)
         )
@@ -95,7 +95,7 @@ class AnalysisRepository:
             self.session.execute(
                 select(func.count(AnalysisRecord.id)).where(
                     AnalysisRecord.created_at
-                    >= datetime.now(UTC).replace(tzinfo=None) - timedelta(hours=24)
+                    >= datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(hours=24)
                 )
             ).scalar() or 0
         )

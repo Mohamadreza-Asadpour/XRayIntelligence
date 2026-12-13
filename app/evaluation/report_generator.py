@@ -9,7 +9,7 @@ run, the endpoints report that honestly.
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -77,7 +77,7 @@ def run_evaluation(
         else {"available": False, "reason": "Bootstrap disabled."}
     )
 
-    report_id = f"{model_id}-{datetime.now(UTC).strftime('%Y%m%dT%H%M%S')}"
+    report_id = f"{model_id}-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')}"
     artifacts: dict[str, dict[str, str]] = {}
 
     if render_images:
@@ -105,7 +105,7 @@ def run_evaluation(
 
     payload = {
         "report_id": report_id,
-        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "model_id": model_id,
         "model_version": model_version,
         "dataset": dataset,

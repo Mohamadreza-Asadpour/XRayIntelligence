@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import pytest
 import torch
@@ -87,7 +87,7 @@ class TestRepository:
             assert repo.delete("del-1") is False
         with db.session() as session:
             repo = AnalysisRepository(session)
-            stale_created = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=4000)
+            stale_created = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=4000)
             repo.create(make_record("old", status="completed", created_at=stale_created))
             assert repo.purge_older_than(3650) == 1
 

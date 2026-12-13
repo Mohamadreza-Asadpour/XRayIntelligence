@@ -7,14 +7,14 @@ and derived visualizations are subject to the retention policy.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from sqlalchemy import JSON, Boolean, DateTime, Float, Integer, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
 def utcnow() -> datetime:
-    return datetime.now(UTC).replace(tzinfo=None)  # store naive UTC
+    return datetime.now(timezone.utc).replace(tzinfo=None)  # store naive UTC
 
 
 class Base(DeclarativeBase):

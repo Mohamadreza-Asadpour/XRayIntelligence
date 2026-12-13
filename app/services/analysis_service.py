@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import uuid
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from app.core.config import Settings
 from app.core.exceptions import MedVisionError
@@ -276,7 +276,7 @@ class AnalysisService:
             ),
             error=result.gradcam_error,
         )
-        created = datetime.now(UTC).isoformat(timespec="seconds")
+        created = datetime.now(timezone.utc).isoformat(timespec="seconds")
         return AnalysisResponse(
             analysis_id=analysis_id,
             status="completed",
